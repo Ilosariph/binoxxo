@@ -1,3 +1,5 @@
+import { pages as howtoPages } from './howto.js';
+import { createTutorial } from './tutorial.js';
 import { DIFFICULTIES, EMPTY, SIZES, O, X, conflicts, generate, isFull, isSolved, nextDeduction, randomSeed } from './binoxxo.js';
 
 const $ = s => document.querySelector(s);
@@ -338,3 +340,7 @@ try {
 } catch {
   loadGame();
 }
+
+// ── How to play ──
+const tutorial = createTutorial({ pages: howtoPages, button: $('#helpBtn') });
+$('#howtoBtn').addEventListener('click', () => tutorial.open());

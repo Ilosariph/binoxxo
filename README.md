@@ -9,6 +9,8 @@ Fill the grid with X and O — no three in a row, equal counts, no identical lin
 
 Static site (HTML/CSS/vanilla JS, no build step); puzzle generation runs client-side.
 
+An animated how-to-play guide (the `?` button or `?` key) walks through the rules on little animated boards.
+
 ## Run
 
 ```sh
@@ -28,5 +30,6 @@ npm test                       # logic tests (node --test, no deps)
 | --- | --- |
 | `public/js/binoxxo.js` | Seeded PRNG, solution generator, logic solver, rule checks |
 | `public/js/main.js` | Game state, rendering, input, timer |
+| `public/js/tutorial.js`, `public/js/howto.js` | Animated how-to-play guide (shared modal + this game's scripted pages) |
 | `public/styles.css` | All styles |
 | `Dockerfile`, `nginx.conf`, `docker-compose.yml` | Container serving the static site via nginx |
