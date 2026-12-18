@@ -35,7 +35,7 @@ const allIdx = n => new Set([...Array(n).keys()]);
 // A rule page: rows of 6 shown as "before", then the forced cells appear.
 function ruleScene(stage, rows, label) {
   const lines = rows.map(([before]) => before);
-  const b = miniBoard(stage, 6, rows.length, 26);
+  const b = miniBoard(stage, 6, rows.length, 36);
   const cap = caption(stage);
   const given = new Set();
   lines.forEach((s, r) => [...s].forEach((ch, c) => { if (ch !== '.') given.add(r * 6 + c); }));
@@ -88,24 +88,22 @@ export const pages = [
         cells[i] = p.solution[i];
         order.push(i);
       }
-      const b = miniBoard(stage, 6, 6, 22);
+      const b = miniBoard(stage, 6, 6, 34);
       const ptr = pointer(stage);
-      return steps([0.8, ...order.map(() => 0.42), 2.2], k => {
+      return steps([0.8, ...order.map(() => 0.55), 2.2], k => {
         const v = Uint8Array.from(p.givens);
         order.slice(0, k).forEach(i => { v[i] = p.solution[i]; });
         const last = order[k - 1] ?? -1;
         b.set(v, { given, pop: last });
         if (b.board.classList.contains('done') !== (k > order.length)) b.board.classList.toggle('done', k > order.length);
-        if (last >= 0) ptr.to(b.cells[last], { press: true, right: p.solution[last] === O });
-        if (k === 0 || k > order.length) ptr.hide();
-      });
+      }, { ptr, tap: k => (k >= 1 && k <= order.length ? [b.cells[order[k - 1]], { right: p.solution[order[k - 1]] === O }] : null) });
     },
   },
   {
     title: 'Keys & help',
     text: '<kbd>←↑→↓</kbd> move, <kbd>X</kbd> <kbd>O</kbd> place, <kbd>⌫</kbd> clears, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo, <kbd>H</kbd> hint. In the ⚙ menu, <b>Highlight rule breaks</b> marks mistakes red. Pick 6×6, 8×8 or 10×10 and Easy to Hard; the <b>seed</b> replays a puzzle.',
     scene(stage) {
-      const b = miniBoard(stage, 6, 2, 26);
+      const b = miniBoard(stage, 6, 2, 36);
       const key = keycap(stage);
       const base = 'XO.XO.' + 'OX.OX.';
       const given = new Set([0, 1, 3, 4, 6, 7, 9, 10]);
