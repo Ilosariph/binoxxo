@@ -2,6 +2,7 @@
 // game's own deduction engine (nextDeduction), all drawn with the real board CSS.
 import { generate, nextDeduction, O, X } from './binoxxo.js';
 import { caption, el, keycap, pointer, steps } from './tutorial.js';
+import { t } from './i18n.js';
 
 const SYM = { [X]: 'X', [O]: 'O' };
 const CH = { X, O, '.': 0 };
@@ -50,33 +51,33 @@ function ruleScene(stage, rows, label) {
 
 export const pages = [
   {
-    title: 'Never three in a row',
-    text: 'Fill every cell with <b>X</b> or <b>O</b>. Never more than <b>two equal symbols</b> next to each other – in a row or a column. So a pair gets the other symbol on both ends, and so does a gap between two equal ones.',
+    title: t('Never three in a row'),
+    text: t('Fill every cell with <b>X</b> or <b>O</b>. Never more than <b>two equal symbols</b> next to each other – in a row or a column. So a pair gets the other symbol on both ends, and so does a gap between two equal ones.'),
     scene: stage => ruleScene(stage, [
       ['.XX...', 'OXXO..'],
       ['O.O...', 'OXO...'],
       ['...OO.', '..XOOX'],
-    ], 'Pairs and gaps force the other symbol'),
+    ], t('Pairs and gaps force the other symbol')),
   },
   {
-    title: 'Half and half',
-    text: 'Every row and every column holds <b>as many X as O</b> – three of each on a 6×6 grid. Once a line has all its X, the rest are O.',
+    title: t('Half and half'),
+    text: t('Every row and every column holds <b>as many X as O</b> – three of each on a 6×6 grid. Once a line has all its X, the rest are O.'),
     scene: stage => ruleScene(stage, [
       ['X.XO.X', 'XOXOOX'],
       ['O.O..O', 'OXOXXO'],
-    ], '3 X and 3 O per line'),
+    ], t('3 X and 3 O per line')),
   },
   {
-    title: 'No twins',
-    text: 'No two rows are identical, and no two columns are. If a line could only be finished like another one, it must go the other way.',
+    title: t('No twins'),
+    text: t('No two rows are identical, and no two columns are. If a line could only be finished like another one, it must go the other way.'),
     scene: stage => ruleScene(stage, [
       ['XOXOXO', 'XOXOXO'],
       ['XOXO..', 'XOXOOX'],
-    ], 'Can\'t copy the row above'),
+    ], t('Can\'t copy the row above')),
   },
   {
-    title: 'Solve it',
-    text: '<b>Click</b> a cell to cycle X → O → empty, <b>right-click</b> to go backwards. Grey cells are given. Every puzzle has exactly <b>one solution</b> and can be solved <b>without guessing</b>.',
+    title: t('Solve it'),
+    text: t('<b>Click</b> a cell to cycle X → O → empty, <b>right-click</b> to go backwards. Grey cells are given. Every puzzle has exactly <b>one solution</b> and can be solved <b>without guessing</b>.'),
     scene(stage) {
       const p = generate('tutorial', 6, 'easy');
       const given = new Set([...p.givens.keys()].filter(i => p.givens[i]));
@@ -100,8 +101,8 @@ export const pages = [
     },
   },
   {
-    title: 'Keys & help',
-    text: '<kbd>←↑→↓</kbd> move, <kbd>X</kbd> <kbd>O</kbd> place, <kbd>⌫</kbd> clears, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo, <kbd>H</kbd> hint. In the ⚙ menu, <b>Highlight rule breaks</b> marks mistakes red. Pick 6×6, 8×8 or 10×10 and Easy to Hard; the <b>seed</b> replays a puzzle.',
+    title: t('Keys & help'),
+    text: t('<kbd>←↑→↓</kbd> move, <kbd>X</kbd> <kbd>O</kbd> place, <kbd>⌫</kbd> clears, <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo, <kbd>H</kbd> hint. In the ⚙ menu, <b>Highlight rule breaks</b> marks mistakes red. Pick 6×6, 8×8 or 10×10 and Easy to Hard; the <b>seed</b> replays a puzzle.'),
     scene(stage) {
       const b = miniBoard(stage, 6, 2, 36);
       const key = keycap(stage);
